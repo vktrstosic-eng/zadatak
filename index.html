@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Današnji datum - Crvena tema</title>
+    <!-- Tailwind CSS za moderan i responzivan dizajn -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen w-full bg-gradient-to-br from-rose-950 via-red-900 to-red-800 flex items-center justify-center p-4 font-sans text-white antialiased selection:bg-rose-300 selection:text-rose-950">
+
+    <!-- Dekorativni krugovi u pozadini za suptilan dubinski efekat -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-red-600 rounded-full mix-blend-multiply filter blur-3xl opacity-35"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-rose-500 rounded-full mix-blend-multiply filter blur-3xl opacity-25"></div>
+    </div>
+
+    <!-- Centrirana kartica za prikaz datuma -->
+    <main class="relative z-10 w-full max-w-md bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl p-8 sm:p-10 text-center transition-transform duration-300 hover:scale-[1.02]">
+        
+        <!-- Ikona kalendara -->
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-rose-400/20 border border-rose-300/30 mb-6 text-rose-200 shadow-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+        </div>
+
+        <!-- Nadnaslov -->
+        <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-rose-200 font-semibold mb-2">
+            Današnji datum
+        </p>
+
+        <!-- Dan u nedelji -->
+        <h1 id="dan" class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1">
+            Utorak
+        </h1>
+
+        <!-- Datum -->
+        <p id="datum" class="text-xl sm:text-2xl font-light text-red-100">
+            22. decembar 2026.
+        </p>
+
+        <!-- Suptilna linija razdvajanja -->
+        <div class="w-16 h-1 bg-rose-400/50 rounded-full mx-auto my-6"></div>
+
+        <!-- Tačno vreme -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-950/50 border border-white/10 text-sm text-rose-100 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="vreme">11:50</span>
+        </div>
+
+    </main>
+
+    <!-- JavaScript za dinamičko ažuriranje vremena i datuma na srpskom jeziku -->
+    <script>
+        function azurirajDatumIVreme() {
+            const sada = new Date();
+            
+            // Nizovi na srpskom jeziku (latinica)
+            const dani = ['Nedelja', 'Ponedeljak', 'Utorak', 'Sreda', 'Četvrtak', 'Petak', 'Subota'];
+            const meseci = [
+                'januar', 'februar', 'mart', 'april', 'maj', 'jun',
+                'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'
+            ];
+
+            const danNaziv = dani[sada.getDay()];
+            const danBroj = sada.getDate();
+            const mesecNaziv = meseci[sada.getMonth()];
+            const godina = sada.getFullYear();
+
+            const sati = String(sada.getHours()).padStart(2, '0');
+            const minuti = String(sada.getMinutes()).padStart(2, '0');
+
+            // Prikaz u DOM-u
+            document.getElementById('dan').textContent = danNaziv;
+            document.getElementById('datum').textContent = `${danBroj}. ${mesecNaziv} ${godina}.`;
+            document.getElementById('vreme').textContent = `${sati}:${minuti}`;
+        }
+
+        // Pokreni odmah i osvežavaj svake sekunde
+        azurirajDatumIVreme();
+        setInterval(azurirajDatumIVreme, 1000);
+    </script>
+</body>
+</html>
